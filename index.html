@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Impeccable Live Builder Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="composer" aria-label="Website prompt builder">
+        <div class="brand-row">
+          <a class="brand" href="https://impeccable.style/" target="_blank" rel="noreferrer">
+            <span class="brand-mark">I</span>
+            <span>Impeccable Live</span>
+          </a>
+          <span class="status-pill" id="buildStatus">Ready</span>
+        </div>
+
+        <div class="copy">
+          <p class="eyebrow">Prompt to production-style variants</p>
+          <h1>Write what you need. Watch the page take shape.</h1>
+          <p>
+            Choose one focused direction or three model-backed design options, then accept the strongest live build.
+          </p>
+        </div>
+
+        <form id="builderForm" class="builder-form">
+          <label for="prompt">Website prompt</label>
+          <textarea id="prompt" rows="7">A pricing page for a calm developer observability tool. Make it trustworthy, concise, and easy to scan.</textarea>
+
+          <fieldset class="design-count" aria-label="Number of designs">
+            <legend>Designs</legend>
+            <label>
+              <input type="radio" name="designs" value="1" checked />
+              <span>1 design</span>
+            </label>
+            <label>
+              <input type="radio" name="designs" value="3" />
+              <span>3 designs</span>
+            </label>
+          </fieldset>
+
+          <button class="build-button" type="submit">
+            <span class="button-icon" aria-hidden="true">></span>
+            Build live
+          </button>
+        </form>
+
+        <div class="activity" aria-live="polite">
+          <div class="activity-line active" id="activityLine">
+            Waiting for a prompt.
+          </div>
+          <div class="model-list" id="modelList"></div>
+        </div>
+      </section>
+
+      <section class="stage" aria-label="Generated website previews">
+        <div class="stage-head">
+          <div>
+            <p class="eyebrow">Live output</p>
+            <h2 id="stageTitle">One design ready</h2>
+          </div>
+          <button class="accept-button" id="acceptButton" type="button">Accept selected</button>
+        </div>
+
+        <div class="design-grid single" id="designGrid"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
